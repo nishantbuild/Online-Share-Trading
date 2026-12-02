@@ -1,0 +1,12 @@
+MS Project Schedule Conversion Instructions
+===========================================
+Because .mpp is a proprietary Microsoft Project binary format and MS Project desktop is
+not available in this Linux environment, OSTS_Project_Schedule.xml has been generated in
+official Microsoft Project MSPDI XML format.
+
+To create OSTS_Project_Schedule.mpp on Windows/MS Project:
+1. Open Microsoft Project.
+2. Click File -> Open -> Browse, change file type filter to 'XML Format (*.xml)'.
+3. Select OSTS_Project_Schedule.xml and choose 'As a new project'.
+4. Verify tasks, dependencies, critical path, milestones, and resource assignments.
+5. Click File -> Save As -> Project (*.mpp) and save as OSTS_Project_Schedule.mpp.

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSTS — Online Share Trading System (Academic Simulation)</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="disclaimer-bar">
+    <span>EDUCATIONAL SIMULATION ONLY</span> — Virtual INR (₹) trading prototype for Software Engineering PBL demonstration. No real stock exchange or real money involved.
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="3,20 10,13 15,17 25,6" />
+            <polyline points="19,6 25,6 25,12" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">OSTS Trade</div>
+          <div class="brand-tag">Virtual Equity Desk</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="explore">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Explore Stocks</span>
+        </button>
+        <button class="nav-item" data-page="portfolio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Portfolio</span>
+        </button>
+        <button class="nav-item" data-page="watchlist">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Watchlist</span>
+        </button>
+        <button class="nav-item" data-page="transactions">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Transactions</span>
+        </button>
+        <button class="nav-item" data-page="profile">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+        <button class="nav-item" data-page="admin">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin Desk</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="wallet-pill">
+          <div class="wallet-pill-lbl">Virtual Cash</div>
+          <div class="wallet-pill-val" id="sidebar-cash">₹1,00,000.00</div>
+        </div>
+        <button class="btn btn-outline btn-sm btn-block" id="btn-reset-demo" title="Restore Demo Account to ₹1,00,000.00">
+          Reset Demo State
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="btn-menu-toggle" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="ticker-strip" id="topbar-ticker">
+            <span class="ticker-loading">Loading simulated indices...</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-soft btn-sm" id="btn-sim-tick" title="Simulate market price movement">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Simulate Tick</span>
+          </button>
+          <label class="auto-tick-toggle" title="Auto-update simulated quotes every 6s">
+            <input type="checkbox" id="chk-auto-tick" />
+            <span>Live Sim</span>
+          </label>
+          <button class="icon-btn" id="btn-theme-toggle" title="Toggle Dark/Light Theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          </button>
+          <button class="user-chip" id="btn-auth-modal">
+            <span class="avatar" id="user-avatar">R</span>
+            <span class="user-chip-name" id="user-chip-name">Rahul Sharma (Demo)</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="app-content">
+        <div class="loading-state">Loading OSTS Virtual Trading Terminal...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Buy / Sell Order Modal -->
+  <div class="modal-backdrop hidden" id="trade-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="tm-title">Buy Shares</h3>
+          <p class="muted" id="tm-sub">RELIANCE — Reliance Industries Ltd.</p>
+        </div>
+        <button class="icon-btn" id="tm-close">&times;</button>
+      </div>
+      <div class="trade-tabs">
+        <button class="trade-tab active-buy" id="tm-tab-buy">BUY</button>
+        <button class="trade-tab" id="tm-tab-sell">SELL</button>
+      </div>
+      <form id="tm-form" class="modal-body">
+        <div class="order-meta-grid">
+          <div class="meta-box">
+            <span class="muted">Market Price</span>
+            <strong class="tabular" id="tm-price">₹0.00</strong>
+          </div>
+          <div class="meta-box">
+            <span class="muted">Available Cash</span>
+            <strong class="tabular" id="tm-cash">₹0.00</strong>
+          </div>
+          <div class="meta-box">
+            <span class="muted">Owned Shares</span>
+            <strong class="tabular" id="tm-owned">0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tm-qty">Quantity (Shares)</label>
+          <input type="number" id="tm-qty" min="1" step="1" value="1" required />
+        </div>
+
+        <div class="order-summary">
+          <div class="summary-row">
+            <span>Estimated Order Value</span>
+            <strong class="tabular" id="tm-total">₹0.00</strong>
+          </div>
+          <div class="summary-row muted">
+            <span>Simulated Brokerage (Academic 0%)</span>
+            <span>₹0.00</span>
+          </div>
+          <div class="summary-row" id="tm-post-row">
+            <span>Post-Trade Cash Balance</span>
+            <strong class="tabular" id="tm-post-cash">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="error-banner hidden" id="tm-error"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="tm-cancel">Cancel</button>
+          <button type="submit" class="btn btn-buy" id="tm-submit">Confirm BUY Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account / Auth Switcher Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Account & Demo Session</h3>
+          <p class="muted">Switch Demo/Admin persona, sign in, or register a new virtual account</p>
+        </div>
+        <button class="icon-btn" id="am-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="quick-switch">
+          <button class="btn btn-soft btn-sm" id="btn-switch-demo">Use Demo Investor (Rahul, ₹1,00,000)</button>
+          <button class="btn btn-soft btn-sm" id="btn-switch-admin">Use Admin Persona (Dr. Ananya)</button>
+        </div>
+        <hr class="divider" />
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth="login">Login</button>
+          <button class="auth-tab" data-auth="register">Register New Account</button>
+        </div>
+        <form id="auth-login-form">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" value="rahul.demo@osts.edu" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" value="demo123" required />
+          </div>
+          <div class="error-banner hidden" id="login-error"></div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        <form id="auth-register-form" class="hidden">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" placeholder="e.g., Priya Patel" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="reg-email" placeholder="priya@college.edu" required />
+          </div>
+          <div class="form-group">
+            <label>Password (min 6 chars)</label>
+            <input type="password" id="reg-password" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label>Risk Profile</label>
+            <select id="reg-risk">
+              <option value="Moderate">Moderate</option>
+              <option value="Conservative">Conservative</option>
+              <option value="Aggressive">Aggressive</option>
+            </select>
+          </div>
+          <div class="error-banner hidden" id="reg-error"></div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account (₹1,00,000 Virtual Cash)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
