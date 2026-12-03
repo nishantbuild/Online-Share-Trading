@@ -19,5 +19,5 @@ Exact Steps to Publish to GitHub & Record Final URL:
    git branch -M main
    git push -u origin main
 3. Replace this line with your live GitHub URL after pushing:
-   GitHub Repository URL: <PASTE_YOUR_ACTUAL_GITHUB_URL_HERE>
-   Live Deployment URL (Embarko): https://osts-share-trading.embarko.app
+   GitHub Repository URL:https://github.com/nishantbuild/Online-Share-Trading
+   Live Deployment URL : https://osts-online-share-trading-system.onrender.com
