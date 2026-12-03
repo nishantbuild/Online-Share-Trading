@@ -15,7 +15,7 @@ Exact Steps to Publish to GitHub & Record Final URL:
    (https://github.com/new) without initializing a README/license.
 2. Run the following commands from the project folder:
    cd /home/nishant/Desktop/project/OSTS_Online_Share_Trading_System
-   git remote add origin https://github.com/<YOUR_USERNAME>/osts-online-share-trading-system.git
+   git remote add origin https://github.com/nishantbuild/osts-online-share-trading-system.git
    git branch -M main
    git push -u origin main
 3. Replace this line with your live GitHub URL after pushing:
