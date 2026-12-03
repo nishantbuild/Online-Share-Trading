@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: osts-online-share-trading-system
+    runtime: python
+    plan: free
+    rootDir: 05_Prototype
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: OSTS_STARTING_BALANCE
+        value: "100000.00"
+      - key: OSTS_CORS_ORIGINS
+        value: "*"
